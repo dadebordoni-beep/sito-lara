@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Exclusive Content</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #000;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        .bg-blur {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('avatar.png') no-repeat center center;
+            background-size: cover;
+            filter: blur(20px) brightness(0.3);
+            transform: scale(1.1);
+            z-index: 1;
+        }
+        .main-container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #fff;
+            text-align: center;
+        }
+        /* Stile personalizzato per il popup sensibile */
+        .swal2-popup {
+            background: rgba(20, 20, 20, 0.95) !important;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px !important;
+            padding: 2em 1em !important;
+        }
+        .swal2-title {
+            color: #fff !important;
+            font-size: 22px !important;
+            font-weight: 700 !important;
+        }
+        .swal2-html-container {
+            color: #b3b3b3 !important;
+            font-size: 14px !important;
+            line-height: 1.5 !important;
+        }
+        .swal2-confirm {
+            background: #00afff !important; /* Colore OnlyFans */
+            color: #fff !important;
+            font-size: 16px !important;
+            font-weight: 600 !important;
+            padding: 12px 35px !important;
+            border-radius: 50px !important;
+            box-shadow: 0 4px 15px rgba(0, 175, 255, 0.4) !important;
+        }
+        .swal2-cancel {
+            background: transparent !important;
+            color: #888 !important;
+            font-size: 14px !important;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-blur"></div>
+    <div class="main-container"></div>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            Swal.fire({
+                title: '18+ NSFW CONTENT',
+                html: 'This profile contains explicit material. You must be at least 18 years old or the age of majority in your jurisdiction to view this content.',
+                icon: 'warning',
+                iconColor: '#00afff',
+                showCancelButton: true,
+                confirmButtonText: 'I AM 18 OR OLDER',
+                cancelButtonText: 'EXIT',
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Sostituisci questo link con il link reale del tuo OnlyFans
+                    window.location.href = "https://onlyfans.com/laracutieofficial";
+                } else {
+                    window.location.href = "https://google.com";
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
